@@ -1,0 +1,16 @@
+DROP TABLE IF EXISTS users;
+CREATE TABLE users(
+    id SERIAL PRIMARY KEY,
+    contraseña VARCHAR(255) NOT NULL,
+    email VARCHAR(255) NOT NULL,
+    creado_en TIMESTAMP NOT NULL DEFAULT NOW()
+);
+
+DROP TABLE IF EXISTS posts;
+CREATE TABLE posts(
+    post_id VARCHAR(32) PRIMARY KEY,
+    user_id SERIAL,
+    post_content VARCHAR(150) NOT NULL,
+    creado_en TIMESTAMP NOT NULL DEFAULT NOW(),
+    FOREIGN KEY (user_id) REFERENCES users(id)
+);
